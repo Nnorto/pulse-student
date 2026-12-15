@@ -1,0 +1,138 @@
+[
+  {
+    "name": "Логарифмы.txt",
+    "topic": "Логарифмы",
+    "access": "public",
+    "active": 1,
+    "author": "Пульс",
+    "date": "2026-12-15"
+  },
+  {
+    "name": "Производные.txt",
+    "topic": "Производные",
+    "access": "public",
+    "active": 1,
+    "author": "Пульс",
+    "date": "2026-12-15"
+  },
+  {
+    "name": "Тригонометрия.txt",
+    "topic": "Тригонометрия",
+    "access": "public",
+    "active": 1,
+    "author": "Пульс",
+    "date": "2026-12-15"
+  },
+  {
+    "name": "Вероятность.txt",
+    "topic": "Вероятность",
+    "access": "public",
+    "active": 1,
+    "author": "Пульс",
+    "date": "2026-12-15"
+  },
+  {
+    "name": "Планиметрия.txt",
+    "topic": "Планиметрия",
+    "access": "public",
+    "active": 1,
+    "author": "Пульс",
+    "date": "2026-12-15"
+  },
+  {
+    "name": "Стереометрия.txt",
+    "topic": "Стереометрия",
+    "access": "public",
+    "active": 1,
+    "author": "Пульс",
+    "date": "2026-12-15"
+  },
+  {
+    "name": "Квадратные уравнения.txt",
+    "topic": "Квадратные уравнения",
+    "access": "public",
+    "active": 1,
+    "author": "Пульс",
+    "date": "2026-12-15"
+  },
+  {
+    "name": "Срезы строк.txt",
+    "topic": "Срезы строк",
+    "access": "public",
+    "active": 1,
+    "author": "Пульс",
+    "date": "2026-12-15"
+  },
+  {
+    "name": "Списки.txt",
+    "topic": "Списки",
+    "access": "public",
+    "active": 1,
+    "author": "Пульс",
+    "date": "2026-12-15"
+  },
+  {
+    "name": "Циклы.txt",
+    "topic": "Циклы",
+    "access": "public",
+    "active": 1,
+    "author": "Пульс",
+    "date": "2026-12-15"
+  },
+  {
+    "name": "Системы счисления.txt",
+    "topic": "Системы счисления",
+    "access": "public",
+    "active": 1,
+    "author": "Пульс",
+    "date": "2026-12-15"
+  },
+  {
+    "name": "Логика.txt",
+    "topic": "Логика",
+    "access": "public",
+    "active": 1,
+    "author": "Пульс",
+    "date": "2026-12-15"
+  },
+  {
+    "name": "Рекурсия.txt",
+    "topic": "Рекурсия",
+    "access": "public",
+    "active": 1,
+    "author": "Пульс",
+    "date": "2026-12-15"
+  },
+  {
+    "name": "Электронные таблицы.txt",
+    "topic": "Электронные таблицы",
+    "access": "public",
+    "active": 1,
+    "author": "Пульс",
+    "date": "2026-12-15"
+  },
+  {
+    "name": "Диагностика.docx",
+    "topic": "Методика",
+    "access": "public",
+    "active": 1,
+    "author": "Пульс",
+    "date": "2026-12-15"
+  },
+  {
+    "name": "Диагностика 2025.txt",
+    "topic": "Методика",
+    "access": "public",
+    "active": 0,
+    "author": "Пульс",
+    "date": "2025-01-01"
+  },
+  {
+    "name": "Памятка.pdf",
+    "topic": "Методика",
+    "access": "public",
+    "active": 1,
+    "author": "Пульс",
+    "date": "2026-12-15"
+  }
+]

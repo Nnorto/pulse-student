@@ -1,0 +1,73 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Пульс · Кабинет ученика</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:35px 5%;max-width:1040px;background:#f3f6fa;color:#162b43;font:16px/1.55 system-ui}header,nav,form{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}b{font-size:21px}small,footer{color:#546981;overflow-wrap:anywhere}nav{margin:25px 0 40px;border-bottom:1px solid #ccd7e3}a{color:#10665f}nav a{padding:9px;color:#456;text-decoration:none}.on{border-bottom:3px solid #08796b;color:#08796b}article,details{padding:20px 24px;background:white;border:1px solid #dce4ed;border-radius:15px;margin:13px 0}input,select,textarea,button{padding:11px;border:1px solid #ccd7e3;border-radius:8px;font:inherit;max-width:100%}input,textarea{flex:1;min-width:125px}button,summary{cursor:pointer}button{background:#096b61;color:white;border:none}button:hover{background:#134b4b}.del{background:#fff1ee;color:#943d30}h1{line-height:1.2}p{overflow-wrap:anywhere}form{margin:12px 0}footer{margin-top:36px;font-size:12px}textarea{width:100%;flex-basis:100%}
+body{background:#f5f6f2;color:#162f31;max-width:1150px}header b{font-size:29px;letter-spacing:-1px}nav{margin-bottom:24px}h1{letter-spacing:-1px}h3{font-weight:550;font-size:18px}.hero{background:#143f3c;color:white;padding:26px 30px;border-radius:20px;margin-bottom:18px}.hero h1{margin:0 0 18px}.hero small{color:#cce8de}.hero button{background:#c8f18b;color:#193a31;font-weight:bold}.hero input,.hero select{border:none}.hero label{font-size:14px}.hero input[type=number]{width:75px;min-width:60px}.hero select{font-size:14px}.examples{display:flex;gap:8px;flex-wrap:wrap}.examples button{font-size:14px;background:#e2ece5;color:#13544b;text-align:left}.examples button:hover{background:#d3e4d6}article details{background:#f5f7f5}summary{font-weight:600}footer{padding-bottom:40px}.task{padding:10px 0;border-bottom:1px solid #e3ebe8}.source{display:inline-block;margin-top:16px}nav a{font-size:15px}.hero form{margin:0 0 14px}.hero .wide{flex:1 1 100%;display:flex;gap:8px;flex-wrap:wrap}.hero .wide input{min-width:180px}article{box-shadow:0 4px 18px #15363105}article p{margin:8px 0}article h3{margin:10px 0}button{font-weight:500}
+pre{background:#edf3ed;padding:10px 15px;margin:2px 0;overflow:auto;border-left:3px solid #16736a}code{font:15px/1.6 Menlo,monospace}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}.topic{border-top:1px solid #dde6e1;padding-top:12px}.topic button{font-size:14px}.examples form{margin:0}.examples{align-items:center;margin-bottom:20px}.quiz,.quiz label{display:block}.quiz label{padding:9px;background:#f4f7f4;margin:6px 0;border-radius:8px;cursor:pointer}.quiz input{min-width:auto;accent-color:#10665f}nav{gap:4px}article{min-width:0}summary{overflow-wrap:anywhere}
+</style>
+<header><b>∿ Пульс</b><small>Кабинет ученика · Математика и информатика</small></header>
+<nav>{% for k,v in [('ask','Задать вопрос'),('guide','Справочник'),('quiz','Самопроверка'),('library','Библиотека'),('log','История')] %}<a class="{{'on' if tab==k}}" href="/?tab={{k}}">{{v}}</a>{% endfor %}<a style="margin-left:auto" href="/?tab=docs">Редактор</a></nav>
+{% if tab in ['docs','parts','rules'] %}<nav><a href="/?tab=docs">Документы</a><a href="/?tab=parts">Фрагменты</a><a href="/?tab=rules">Правила</a></nav>{% endif %}
+{% macro fields(act,key=0) %}<input type=hidden name=token value="{{token}}"><input type=hidden name=key value="{{key}}"><input type=hidden name=act value="{{act}}">{% endmacro %}
+{% macro delete(act,id) %}<form method=post onsubmit="return confirm('Удалить запись?')">{{fields(act,id)}}<button class=del>Удалить</button></form>{% endmacro %}
+{% for msg in get_flashed_messages() %}<article>{{msg}}</article>{% endfor %}
+{% macro quick(q,label,mode='auto') %}<form method=post action="/?tab=ask">{{fields('ask')}}<input type=hidden name=q value="{{q}}"><input type=hidden name=mode value="{{mode}}"><button>{{label}}</button></form>{% endmacro %}
+{% if tab=='ask' %}
+<section class=hero><h1>Что хочешь понять?</h1>
+<form method=post onsubmit="let b=this.querySelector('button'); b.disabled=true;b.innerText='Готовлю ответ…'">{{fields('ask')}}
+<div class=wide><input id=q name=q maxlength=500 placeholder="Например, как работают генераторы в Python?" required><button>Спросить</button></div>
+<select name=mode aria-label="Режим"><option value=auto>{{'По базе + Qwen3' if llm else 'По базе'}}</option><option value=theory>Точная цитата</option><option value=plan>Дай задачи</option><option value=prep>Что повторить</option>{% if llm %}<option value=chat>Свободный ответ Qwen3</option>{% endif %}</select>
+<small>В свободном режиме нет проверки по источникам.</small></form>
+</section>
+<div class=examples>{% for q in ['Как работают строки Python?', 'Все методы строк', 'Примеры генераторов','Объясни логарифмы'] %}{{quick(q,q)}}{% endfor %}</div>
+{% elif tab=='guide' %}
+<h1>Справочник</h1><p>Выбери тему, чтобы открыть объяснение или потренироваться.</p>
+<article><h3>С чего начать</h3><div class=examples>{% for q in ['Как работают строки Python?', 'Все методы строк','Как работает split?', 'Примеры генераторов', 'Объясни логарифмы','Формулы производных','Формулы приведения','Формулы сокращённого умножения'] %}{{quick(q,q)}}{% endfor %}</div></article>
+<div class=grid>{% for subject,group in [('Математика',topics[:7]),('Информатика',topics[7:])] %}<article><h2>{{subject}}</h2>{% for t in group %}<div class=topic><a href="/?tab=library&q={{t|urlencode}}">{{t}}</a><form method=post action="/?tab=ask">{{fields('ask')}}<input type=hidden name=q value="{{t}}"><input type=hidden name=topic value="{{t}}"><button name=mode value=prep>Повторить</button><button name=mode value=plan>Задачи</button></form></div>{% endfor %}</article>{% endfor %}</div>
+{% elif tab=='quiz' %}
+<h1>Самопроверка</h1>
+{% if attempt %}
+<article><small>{{attempt.guide}}</small><h2>{{attempt.score}}% · {{(attempt.score * 3 / 100)|round|int}} из 3</h2>
+{% for line in attempt.feedback.splitlines() %}<p>{{line}}</p>{% endfor %}
+<div class=examples>{{quick('Объясни '+attempt.guide,'Разобрать теорию')}}{{quick('Дай задачи на '+attempt.topic,'Решить задачи','plan')}}<a href="/?tab=quiz&guide={{attempt.guide|urlencode}}">Пройти ещё раз</a></div></article>
+{% elif guide %}
+<h2>{{guide}}</h2><form class=quiz method=post>{{fields('grade')}}<input type=hidden name=guide value="{{guide}}">
+{% for question,choices,correct,hint in quizzes[guide][1] %}{% set ix=loop.index0 %}<article><h3>{{loop.index}}. {{question}}</h3>{% for choice in choices %}<label><input required type=radio name="a{{ix}}" value="{{loop.index0}}"> {{choice}}</label>{% endfor %}</article>{% endfor %}<button>Проверить и выбрать следующий шаг</button></form>
+{% else %}<p>Ответь на три вопроса. По ошибкам «Пульс» подскажет, что повторить и какие задачи решить дальше.</p>{% endif %}
+<div class=grid>{% for name in quizzes %}<article><a href="/?tab=quiz&guide={{name|urlencode}}"><b>{{name}}</b> ↗</a></article>{% endfor %}</div>
+{% if attempts %}<h3>Мои попытки</h3>{% for a in attempts[:10] %}<p><a href="/?tab=quiz&attempt={{a.id}}">{{a.guide}} · {{a.score}}% · {{a.stamp}} UTC</a></p>{% endfor %}{% endif %}
+{% endif %}
+{% if tab in ['ask','log'] %}
+{% for l in (log[:1] if tab=='ask' else log) %}<article><small>{{l.stamp}} UTC · {{l.q}}</small>
+{% set lines=l.answer.splitlines() %}<h3>{{lines[0].split(' → Ответ: ')[0]}}</h3>
+{% for line in lines[1:] %}{% if ' → Ответ: ' in line %}<div class=task>{{line.split(' → Ответ: ')[0]}}</div>{% elif line.startswith('>>> ') %}<pre><code>{{line[4:]}}</code></pre>{% elif line.endswith('Python') or line in ['Регистр','Поиск','Разбиение и сборка','Очистка и замена','Проверки','Форматирование и кодировка'] %}<h3>{{line}}</h3>{% else %}<p>{{line}}</p>{% endif %}{% endfor %}
+{% if ' → Ответ: ' in l.answer %}<details><summary>Сверить ответы</summary>{% for line in lines if ' → Ответ: ' in line %}<p>{{line.split('.')[0]}}. {{line.split(' → Ответ: ')[1]}}</p>{% endfor %}</details>
+<button onclick="navigator.clipboard.writeText(Array.from(this.closest('article').querySelectorAll('.task')).map(e=>e.textContent).join('\n')).then(()=>this.textContent='Скопировано')">Скопировать без ответов</button><br>{% endif %}
+{% if l.url %}<a class=source target=_blank href="{{l.url}}">{{l.title}}</a>{% endif %}{% if l.source %}<a class=source href="/file/{{l.doc}}#page={{l.page}}">{{l.source}} · стр. {{l.page}}</a>{% endif %}<details><summary>Как получен ответ</summary><small>{{l.trace}}</small></details>
+{% if tab=='ask' %}{% set test='Генераторы Python' if 'генератор' in l.q.lower() else 'Строки Python' if 'строк' in l.q.lower() or 'срез' in l.q.lower() else 'Первые шаги в логарифмах' if 'логарифм' in l.q.lower() else '' %}
+{% if test %}<p><a href="/?tab=quiz&guide={{test|urlencode}}">Проверить себя · 3 вопроса ↗</a></p>{% endif %}{% endif %}
+{% for r in results %}<details><summary>{{r.exam}} · {{r.name}}{% if not r.url %} · стр. {{r.page}}{% endif %}</summary><p>{{r.body}}</p><a href="{{r.url or ('/book/'~r.doc~'#page='~r.page)}}" target=_blank>Открыть источник ↗</a></details>{% endfor %}
+<a href="/?tab=library&q={{(l.source[:-4] if l.source and l.source.endswith('.txt') else l.q)|urlencode}}">Найти страницы в пособиях ↗</a></article>
+{% else %}<article><b>Начни с вопроса или пройди самопроверку</b><p>Выбери тему в справочнике. После короткой проверки ты получишь подсказку, что повторить, и задачи своего уровня.</p></article>{% endfor %}
+{% elif tab=='library' %}
+<section class=hero><h1>Учебная библиотека</h1><form><input type=hidden name=tab value=library><input name=q value="{{query}}" placeholder="Например, таблица истинности" required>
+{% for key,label,opts in [('subject','Оба предмета',['Математика','Информатика']),('exam','Все разделы',['ЕГЭ','ОГЭ','Python','Notion'])] %}<select name="{{key}}"><option value="">{{label}}</option>{% for opt in opts %}<option {{'selected' if request.args.get(key)==opt}}>{{opt}}</option>{% endfor %}</select>{% endfor %}<button>Найти страницы</button></form>
+<small>{{stats[0]}} PDF · Notion · {{stats[3]}} конспекта · {{'%.1f'|format(stats[1]/1000000)}} МБ · {{stats[2]}} фрагментов</small></section>
+<details><summary>Загрузить экспорт Notion</summary><p>Выберите ZIP в формате Markdown & CSV с вложенными страницами. Будут добавлены только конспекты из списка ссылок.</p><form method=post enctype="multipart/form-data">{{fields('notion')}}<input type=file name=zip accept=".zip" required><button>Импортировать</button></form></details><details><summary>Все ссылки на Notion</summary>{% for u,pair in notes.items() %}<p>{{pair[0]}} · <a target=_blank href="{{u}}">{{pair[1]}}</a></p>{% endfor %}</details><p>Формулы и рисунки проверяйте по оригиналу. В распознанном тексте возможны ошибки.</p>
+{% for r in results %}<article><small>{{r.subject}} · {{r.exam}}</small><h3><a target=_blank href="{{r.url or ('/book/'~r.doc~'#page='~r.page)}}">{{r.name}}{% if not r.url %} · стр. {{r.page}}{% endif %}</a></h3><p>{{r.body}}</p></article>{% else %}{% if query %}Данных недостаточно{% elif not stats[0] %}Личные PDF подключаются локально по инструкции в README.{% endif %}{% endfor %}
+{% elif tab=='docs' %}
+<h1>Документы · {{docs|length}}</h1>
+<article>Загрузка оригинала или замена выбранного документа
+<form method=post enctype="multipart/form-data">{{fields('upload')}}<select name=key2 onchange="this.form.elements.key.value=this.value"><option value=0>Новый документ</option>{% for d in docs %}<option value="{{d.id}}">Заменить {{d.name}}</option>{% endfor %}</select>
+<input type=file name=file accept=".pdf,.docx,.txt" required><input name=topic placeholder="Тема" required><input name=author placeholder="Автор" required><input type=date name=date required><select name=access><option value=public>Общий</option><option value=staff>Служебный</option></select><select name=active><option value=1>Актуальный</option><option value=0>Архив</option></select><button>Загрузить</button></form></article>
+{% for d in docs %}<details><summary><a href="/file/{{d.id}}">{{d.name}}</a> · {{d.topic}} · {{'Актуальный' if d.active else 'Архив'}} · {{d.access}}</summary>{{d.date}} · {{d.author}} {{delete('docs',d.id)}}</details>{% endfor %}
+{% elif tab=='parts' %}
+<h1>Фрагменты · {{parts|length}}</h1>
+<form method=post onsubmit="return confirm('Сбросить ручные правки и восстановить фрагменты из документов?')">{{fields('rebuild')}}<button>Перестроить из оригиналов</button></form>
+{% for p in [none]+parts %}<details><summary>{% if p %}№ {{p.id}} · стр. {{p.page}} · {{p.body[:65]}}…{% else %}Добавить цитату{% endif %}</summary>
+<form method=post>{{fields('part',p.id if p else 0)}}<select name=doc>{% for d in docs %}<option value="{{d.id}}" {{'selected' if p and p.doc==d.id}}>{{d.name}}</option>{% endfor %}</select>Страница <input type=number min=1 name=page value="{{p.page if p else 1}}"><textarea name=body rows=4 required>{{p.body if p}}</textarea><button>Сохранить</button></form>{% if p %}<small>{{p.model}}</small>{{delete('parts',p.id)}}{% endif %}</details>{% endfor %}
+{% elif tab=='rules' %}
+<h1>Правила поиска</h1><p>Первое совпадение ограничивает поиск выбранной темой. Архив и служебные файлы всегда исключаются.</p>
+{% for r in rules+[none] %}<article><form method=post>{{fields('rule',r.id if r else 0)}}Если запрос содержит <input required name=term value="{{r.term if r}}"> искать в теме <select name=topic>{% for t in docs|map(attribute='topic')|unique %}<option {{'selected' if r and r.topic==t}}>{{t}}</option>{% endfor %}</select><button>{{'Сохранить' if r else 'Добавить'}}</button></form>{% if r %}{{delete('rules',r.id)}}{% endif %}</article>{% endfor %}
+{% endif %}
+<footer>Личная библиотека · {{stats[0]}} PDF · Notion · {{stats[3]}} конспекта · {{stats[2]}} фрагментов<br>Документы · {{docs|length}} · Фрагменты · {{parts|length}} · BM25 + Qdrant + RRF<br>{{model}}</footer></html>
